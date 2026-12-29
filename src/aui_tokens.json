@@ -1,0 +1,176 @@
+{
+  "version": "2.3.1",
+  "sourceCommit": "cdf7440e56e3db3120790b78261b7f2c2aa9b69d",
+  "themes": {
+    "ice": {
+      "name": "Ice Blue",
+      "description": "Glacial cyan",
+      "icon": "snow",
+      "light": {
+        "bg": "#99EEF4",
+        "end": "#2BBBD3",
+        "glow": "#D5F8FA",
+        "accent": "#006B83",
+        "ink": "#082E3B",
+        "muted": "#386373",
+        "glass": "#D6F6FA",
+        "edge": "#C4DDE4",
+        "shade": "#144E65"
+      },
+      "dark": {
+        "bg": "#122D38",
+        "end": "#136E81",
+        "glow": "#244450",
+        "accent": "#77DDE8",
+        "ink": "#EDF9FC",
+        "muted": "#B4CED5",
+        "glass": "#193C48",
+        "edge": "#4B707A",
+        "shade": "#081B24"
+      }
+    },
+    "sky": {
+      "name": "Sky Blue",
+      "description": "Clear atmospheric blue",
+      "icon": "cloud",
+      "light": {
+        "bg": "#C3DFFF",
+        "end": "#559BE9",
+        "glow": "#E5F0FF",
+        "accent": "#205EAD",
+        "ink": "#142C50",
+        "muted": "#486482",
+        "glass": "#DDEEFF",
+        "edge": "#C8D8E9",
+        "shade": "#234A83"
+      },
+      "dark": {
+        "bg": "#172641",
+        "end": "#2B5B94",
+        "glow": "#283E59",
+        "accent": "#91BCFF",
+        "ink": "#F0F5FF",
+        "muted": "#C0D1E9",
+        "glass": "#263C59",
+        "edge": "#526782",
+        "shade": "#0C182D"
+      }
+    },
+    "snow": {
+      "name": "Snow White",
+      "description": "Neutral pearl and silver",
+      "icon": "sun",
+      "light": {
+        "bg": "#FFFFFF",
+        "end": "#C2C9D1",
+        "glow": "#FFFFFF",
+        "accent": "#49545E",
+        "ink": "#252A30",
+        "muted": "#5D646C",
+        "glass": "#FFFFFF",
+        "edge": "#D8DDE1",
+        "shade": "#333C48"
+      },
+      "dark": {
+        "bg": "#222428",
+        "end": "#373C43",
+        "glow": "#393D43",
+        "accent": "#CED5DE",
+        "ink": "#F3F4F5",
+        "muted": "#C2C6CB",
+        "glass": "#33373D",
+        "edge": "#646A72",
+        "shade": "#121419"
+      }
+    },
+    "sage": {
+      "name": "Sage Green",
+      "description": "Muted sage and forest",
+      "icon": "leaf",
+      "light": {
+        "bg": "#B1DFC0",
+        "end": "#6CB48B",
+        "glow": "#D3EEDB",
+        "accent": "#206645",
+        "ink": "#163E2C",
+        "muted": "#4C6C59",
+        "glass": "#D9F0DF",
+        "edge": "#C5DBCC",
+        "shade": "#2F6948"
+      },
+      "dark": {
+        "bg": "#1E352B",
+        "end": "#316E4C",
+        "glow": "#354D3E",
+        "accent": "#93D2AC",
+        "ink": "#F0FAF3",
+        "muted": "#BBD6C4",
+        "glass": "#314C3C",
+        "edge": "#5E7A68",
+        "shade": "#14251A"
+      }
+    },
+    "autumn": {
+      "name": "Autumn",
+      "description": "Warm peach and copper",
+      "icon": "sun",
+      "light": {
+        "bg": "#FFD0A2",
+        "end": "#E9954E",
+        "glow": "#FFE4C8",
+        "accent": "#A44E18",
+        "ink": "#462D20",
+        "muted": "#7A5845",
+        "glass": "#FFE4C8",
+        "edge": "#E9D5C1",
+        "shade": "#7C472C"
+      },
+      "dark": {
+        "bg": "#38271F",
+        "end": "#92572E",
+        "glow": "#514032",
+        "accent": "#F3BD87",
+        "ink": "#FFF4E7",
+        "muted": "#E1C4A8",
+        "glass": "#4C382B",
+        "edge": "#85684F",
+        "shade": "#20160F"
+      }
+    },
+    "lavender": {
+      "name": "Lavender",
+      "description": "Soft lilac and violet",
+      "icon": "flower",
+      "light": {
+        "bg": "#E1CEFF",
+        "end": "#AE86EB",
+        "glow": "#EEE3FF",
+        "accent": "#6342A7",
+        "ink": "#35204E",
+        "muted": "#625078",
+        "glass": "#F0E5FF",
+        "edge": "#CFC0E7",
+        "shade": "#554076"
+      },
+      "dark": {
+        "bg": "#2B203F",
+        "end": "#603986",
+        "glow": "#443254",
+        "accent": "#D4B7FF",
+        "ink": "#F8F2FF",
+        "muted": "#D7C7E8",
+        "glass": "#3A2C51",
+        "edge": "#75628C",
+        "shade": "#1A1128"
+      }
+    }
+  },
+  "order": [
+    "ice",
+    "snow",
+    "sage",
+    "autumn",
+    "sky",
+    "lavender"
+  ]
+}

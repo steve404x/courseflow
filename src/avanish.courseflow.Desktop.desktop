@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=CourseFlow by Avanish
+GenericName=Offline course player
+Comment=Study local video courses and track your progress
+Exec=courseflow %F
+TryExec=courseflow
+Icon=avanish.courseflow.Desktop
+Terminal=false
+Categories=AudioVideo;Player;
+Keywords=course;lecture;study;player;video;learning;
+StartupNotify=true

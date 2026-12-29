@@ -1,0 +1,13 @@
+CourseFlow by Avanish 2.1.3
+
+The complete distributed application is licensed GPL-3.0-only.
+Original Avanish-owned source can also be used under the MIT License.
+See COURSEFLOW-GPL-3.0.txt and COURSEFLOW-MIT.txt.
+
+Inter fonts: SIL OFL 1.1 (Inter-LICENSE.txt).
+Lucide and Feather icons: ISC and MIT (aui-icon-LICENSE.txt, Feather-LICENSE.txt).
+External dependencies have separate licenses; they are not bundled in this
+application package. CourseFlow uses GTK4, libadwaita, GStreamer, Poppler,
+Cairo, librsvg, Python, SQLite and ffprobe.
+
+Corresponding source: https://github.com/steve404x/courseflow
