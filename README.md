@@ -6,7 +6,7 @@
 
 | Platform | Release status | Installer |
 | --- | --- | --- |
-| Fedora | Stable — tested by the maintainer | [RPM release](https://github.com/steve404x/courseflow/releases/tag/v2.1.3) |
+| Fedora | Stable — tested by the maintainer | [Install via COPR](https://copr.fedorainfracloud.org/coprs/steve404x/courseflow/) · [RPM release](https://github.com/steve404x/courseflow/releases/tag/v2.1.3) |
 | Windows 10/11 x64 | Experimental beta — device testing needed | [Windows beta release](https://github.com/steve404x/courseflow/releases/tag/v2.1.3-windows-beta.1) |
 
 Version **2.1.3**. No subscription, advertisements, mandatory accounts, or built-in telemetry. Your videos and study records remain on your device.
@@ -51,6 +51,17 @@ Select a date and choose **Add lecture** to schedule a single unfinished lesson.
 
 ### Fedora
 
+**Recommended — Fedora 44 and 45 (x86_64):** enable the [CourseFlow COPR repository](https://copr.fedorainfracloud.org/coprs/steve404x/courseflow/) and install CourseFlow from DNF. COPR builds from the released source archive; this is a community repository, not an official Fedora package.
+
+```bash
+sudo dnf copr enable steve404x/courseflow
+sudo dnf install courseflow
+```
+
+Close CourseFlow before updating. Future versions are delivered through `sudo dnf upgrade` when published to COPR. The [COPR build recipe](packaging/copr/courseflow.spec) is in this repository; [build 11607900](https://copr.fedorainfracloud.org/coprs/steve404x/courseflow/build/11607900/) built version 2.1.3-3 successfully for both supported Fedora releases.
+
+**Alternative — manual RPM download:**
+
 Close CourseFlow before upgrading. You can make an optional copy of your study records with **Settings → Back up database** first. The package updates the existing app in place and reuses the same database. Download the RPM from the stable GitHub release, then run the following on Fedora Workstation.
 
 ```bash
@@ -58,7 +69,7 @@ sudo dnf install ~/Downloads/courseflow-2.1.3-2.noarch.rpm
 courseflow
 ```
 
-The launcher is also listed under **CourseFlow by Avanish**. The RPM is unsigned. For future updates, close CourseFlow and install a newer local RPM with DNF. Installed dependencies come from your configured repositories. Video and audio format support depends on Fedora's installed GStreamer plugins. H.264 playback may need the OpenH264 plugin in the recommended dependencies.
+The launcher is also listed under **CourseFlow by Avanish**. The manually downloaded GitHub RPM is unsigned. If you do not use COPR, close CourseFlow and install a newer local RPM with DNF for future updates. Installed dependencies come from your configured repositories. Video and audio format support depends on Fedora's installed GStreamer plugins. H.264 playback may need the OpenH264 plugin in the recommended dependencies.
 
 ### Windows 10/11 x64 (experimental beta, online installer)
 
