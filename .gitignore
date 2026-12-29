@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+dist/
+build/
+*.rpm
+*.exe
+*.log
+.env
