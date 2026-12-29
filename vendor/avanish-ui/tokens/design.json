@@ -1,0 +1,410 @@
+{
+  "version": "1.0.0",
+  "themes": {
+    "ice": {
+      "name": "Liquid Ice",
+      "light": {
+        "background": "#86D9F2",
+        "glass": "#ADE9F7",
+        "secondary": "#C8F0FA",
+        "border": "#DEF7FC",
+        "highlight": "#EFFBFD",
+        "accent": "#05647D",
+        "text": "#000000",
+        "muted": "#315C69"
+      },
+      "dark": {
+        "background": "#080F16",
+        "glass": "#10242D",
+        "secondary": "#0D2632",
+        "border": "#294B5B",
+        "highlight": "#12394A",
+        "accent": "#78DFF2",
+        "text": "#DDF9FF",
+        "muted": "#9DC0CD"
+      }
+    },
+    "midnight": {
+      "name": "Midnight Aurora",
+      "light": {
+        "background": "#DCE9E8",
+        "glass": "#D2E8E5",
+        "secondary": "#E7F6F4",
+        "border": "#B4D3CF",
+        "highlight": "#F1FAF8",
+        "accent": "#12675E",
+        "text": "#102B28",
+        "muted": "#42645E"
+      },
+      "dark": {
+        "background": "#060E11",
+        "glass": "#0C191D",
+        "secondary": "#081317",
+        "border": "#14262A",
+        "highlight": "#102A30",
+        "accent": "#78DFF2",
+        "text": "#DDF9FF",
+        "muted": "#A4C3C8"
+      }
+    },
+    "snow": {
+      "name": "Snow White",
+      "light": {
+        "background": "#F2F3F5",
+        "glass": "#FFFFFF",
+        "secondary": "#E8EBEF",
+        "border": "#D5DCE2",
+        "highlight": "#FFFFFF",
+        "accent": "#395874",
+        "text": "#111827",
+        "muted": "#536272"
+      },
+      "dark": {
+        "background": "#15171C",
+        "glass": "#24272E",
+        "secondary": "#1D2027",
+        "border": "#3D4654",
+        "highlight": "#232B36",
+        "accent": "#B5CEE7",
+        "text": "#F2F5FA",
+        "muted": "#B0B8C7"
+      }
+    },
+    "sage": {
+      "name": "Sage Green",
+      "light": {
+        "background": "#B6D4BF",
+        "glass": "#D0E8D3",
+        "secondary": "#DFEEE1",
+        "border": "#E5F4E6",
+        "highlight": "#EBF4EB",
+        "accent": "#356847",
+        "text": "#142C1D",
+        "muted": "#405D49"
+      },
+      "dark": {
+        "background": "#102017",
+        "glass": "#1B2F22",
+        "secondary": "#1C3024",
+        "border": "#345540",
+        "highlight": "#243B2C",
+        "accent": "#A9DDB5",
+        "text": "#E1F5E6",
+        "muted": "#A6C5AE"
+      }
+    },
+    "lavender": {
+      "name": "Lavender",
+      "light": {
+        "background": "#CDC0EF",
+        "glass": "#E1D8F7",
+        "secondary": "#EDE5FA",
+        "border": "#EEE7FD",
+        "highlight": "#F0E9FC",
+        "accent": "#6349A0",
+        "text": "#26203A",
+        "muted": "#594D75"
+      },
+      "dark": {
+        "background": "#1B142B",
+        "glass": "#29203C",
+        "secondary": "#2C2141",
+        "border": "#4B3A69",
+        "highlight": "#35274C",
+        "accent": "#CBB4FE",
+        "text": "#F1E9FF",
+        "muted": "#BCADD6"
+      }
+    },
+    "autumn": {
+      "name": "Autumn",
+      "light": {
+        "background": "#EBC49B",
+        "glass": "#F2D8B9",
+        "secondary": "#F8E5CB",
+        "border": "#FBE9D4",
+        "highlight": "#FBEEDB",
+        "accent": "#8B4F22",
+        "text": "#352319",
+        "muted": "#745135"
+      },
+      "dark": {
+        "background": "#241810",
+        "glass": "#37251A",
+        "secondary": "#3D2A1D",
+        "border": "#654832",
+        "highlight": "#493020",
+        "accent": "#F3BD8B",
+        "text": "#FFF1E4",
+        "muted": "#D4B69E"
+      }
+    },
+    "sky": {
+      "name": "Sky Blue",
+      "light": {
+        "background": "#A7D3FA",
+        "glass": "#C8E4FF",
+        "secondary": "#D9EBFF",
+        "border": "#E1F0FF",
+        "highlight": "#F0F7FF",
+        "accent": "#205CA8",
+        "text": "#102744",
+        "muted": "#3D5E82"
+      },
+      "dark": {
+        "background": "#101C30",
+        "glass": "#1B2D47",
+        "secondary": "#16243A",
+        "border": "#304B6C",
+        "highlight": "#223B57",
+        "accent": "#85BFFF",
+        "text": "#E5F1FF",
+        "muted": "#A8C4E4"
+      }
+    }
+  },
+  "defaults": {
+    "theme": "auto",
+    "lightTheme": "ice",
+    "darkTheme": "midnight",
+    "mode": "system",
+    "density": "comfortable",
+    "performance": "balanced",
+    "glass": true,
+    "accent": null,
+    "reduceMotion": false,
+    "schedule": {
+      "light": "07:00",
+      "dark": "19:00"
+    }
+  },
+  "semantic": {
+    "light": {
+      "success": {
+        "surface": "#E1F3E7",
+        "text": "#245C39"
+      },
+      "warning": {
+        "surface": "#FFF1D9",
+        "text": "#795019"
+      },
+      "error": {
+        "surface": "#FBE6E8",
+        "text": "#9A2939"
+      },
+      "information": {
+        "surface": "#E2EEFF",
+        "text": "#245A9A"
+      },
+      "pending": {
+        "surface": "#E8EDF2",
+        "text": "#4B5563"
+      }
+    },
+    "dark": {
+      "success": {
+        "surface": "#173A28",
+        "text": "#A7E1B5"
+      },
+      "warning": {
+        "surface": "#392E1A",
+        "text": "#F4C985"
+      },
+      "error": {
+        "surface": "#3D2028",
+        "text": "#FFB4B8"
+      },
+      "information": {
+        "surface": "#1B3049",
+        "text": "#A6CBFF"
+      },
+      "pending": {
+        "surface": "#252F3A",
+        "text": "#B7C4D2"
+      }
+    }
+  },
+  "accents": {
+    "cyan": "#78DFF2",
+    "sky": "#64ABF5",
+    "ocean": "#43B9B0",
+    "sage": "#86C49A",
+    "lavender": "#B49AEF",
+    "rose": "#E7A2BA",
+    "amber": "#E8B56E",
+    "graphite": "#94A3B8"
+  },
+  "glass": {
+    "light": {
+      "opacity": 55,
+      "blur": 16,
+      "borderOpacity": 80,
+      "glow": 10
+    },
+    "dark": {
+      "opacity": 100,
+      "blur": 40,
+      "borderOpacity": 100,
+      "glow": 30
+    }
+  },
+  "type": {
+    "family": "Manrope",
+    "mono": "JetBrains Mono",
+    "fallbackMono": "DM Mono",
+    "scale": {
+      "display": [
+        36,
+        700
+      ],
+      "page": [
+        28,
+        600
+      ],
+      "section": [
+        22,
+        600
+      ],
+      "card": [
+        18,
+        600
+      ],
+      "subtitle": [
+        16,
+        500
+      ],
+      "body": [
+        14,
+        400
+      ],
+      "button": [
+        14,
+        600
+      ],
+      "secondary": [
+        12,
+        400
+      ],
+      "caption": [
+        11,
+        400
+      ]
+    },
+    "bodyLineHeight": 1.5,
+    "headingLineHeight": 1.25
+  },
+  "radius": {
+    "standard": 6,
+    "checkbox": 3,
+    "badge": 4,
+    "dialog": 12,
+    "sheet": 12,
+    "fab": 12
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    40,
+    48,
+    64
+  ],
+  "density": {
+    "compact": {
+      "margin": 8,
+      "padding": 12,
+      "gap": 12
+    },
+    "comfortable": {
+      "margin": 12,
+      "padding": 16,
+      "gap": 20
+    },
+    "spacious": {
+      "margin": 16,
+      "padding": 24,
+      "gap": 24
+    }
+  },
+  "sizes": {
+    "control": [
+      32,
+      40,
+      48
+    ],
+    "row": [
+      40,
+      48,
+      56
+    ],
+    "checkbox": [
+      16,
+      20,
+      24
+    ],
+    "switch": [
+      [
+        32,
+        18
+      ],
+      [
+        40,
+        22
+      ],
+      [
+        48,
+        26
+      ]
+    ],
+    "touch": 48,
+    "fab": 56,
+    "icon": [
+      16,
+      20,
+      24,
+      32,
+      48
+    ],
+    "iconStroke": 2.5,
+    "sidebar": 224,
+    "collapsed": 64,
+    "rail": 72,
+    "toolbarDesktop": 48,
+    "toolbarAndroid": 56
+  },
+  "breakpoints": [
+    600,
+    840,
+    1200,
+    1600
+  ],
+  "motion": {
+    "press": 100,
+    "hover": 150,
+    "switch": 180,
+    "tab": 200,
+    "menu": 200,
+    "expand": 250,
+    "dialog": 300,
+    "sidebar": 300,
+    "page": 400,
+    "shared": 400
+  },
+  "shortcuts": {
+    "search": "Ctrl+K",
+    "new": "Ctrl+N",
+    "save": "Ctrl+S",
+    "find": "Ctrl+F",
+    "undo": "Ctrl+Z",
+    "redo": "Ctrl+Shift+Z",
+    "nextTab": "Ctrl+Tab",
+    "dismiss": "Escape",
+    "back": "Alt+Left",
+    "settings": "Ctrl+,",
+    "fullscreen": "F11"
+  }
+}
