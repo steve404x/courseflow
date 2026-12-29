@@ -11,9 +11,6 @@
 
 Version **2.1.3**. No subscription, advertisements, mandatory accounts, or built-in telemetry. Your videos and study records remain on your device.
 
-![Historical CourseFlow dashboard with demonstration data](previews/Overview.png)
-
-*Earlier appearance shown with sample data; version 2.1.3 uses the new 4px-corner styling.*
 
 ## Features
 
@@ -30,31 +27,6 @@ Release date: 29 December 2026
 CourseFlow is a desktop app for studying video courses you keep on disk. CourseFlow indexes
 folders in place. It has no account, cloud service or built-in update feed.
 Fedora and Windows share the same Python/GTK4/GStreamer application source.
-
-## Notebook 2.1.5 appearance standard
-
-- Universal 4px app component corners, including cards, buttons, fields, popups,
-  checkboxes, sliders, the player controls, and internal panels.
-- Six original Avanish palettes; System, Light and Dark modes.
-- Colour, glass, reflection and shadow sliders in Appearance. Existing colour,
-  glass, mode and palette preferences retain their values. New defaults are
-  42% reflection and 70% shadow.
-- Drag across the desktop sidebar or player tab/mode selector to select another
-  item. Page transitions follow the direction of navigation and respect GTK's
-  system animation preference. The collapsed rail and player tool tabs show
-  the selected icon and its name; inactive items are icon-only.
-- Padded pencil edit controls; Settings contains About with the version, release
-  date and description. The existing expanded-sidebar option remains available.
-- CourseFlow is a desktop app, so Notebook's Android-only dock and paper page
-  tools are not added. The course library, planner, playback, completion, notes,
-  flashcards, search, exports and SQLite schema retain their behavior.
-
-GTK paints translucent gradient material; it does not use the WebView CSS
-backdrop blur. Appearance export retains the old schema-2 keys when reflection
-and shadow are at their defaults. Non-default values are exported as the two
-optional Notebook-compatible fields. Earlier files are still accepted; older
-apps with strict theme-file parsing may reject the extra keys until updated.
-Choose Light or Dark for an exact cross-device theme match.
 
 ## Study tools
 
