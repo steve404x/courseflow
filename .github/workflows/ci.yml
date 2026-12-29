@@ -1,0 +1,31 @@
+name: CourseFlow regression tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m compileall -q src windows
+      - run: python src/courseflow.py --version
+      - run: python windows/build_windows.py dist
+      - run: file dist/*.exe
+  fedora-rpm:
+    runs-on: ubuntu-latest
+    container: fedora:44
+    steps:
+      - run: dnf -y install git rpm-build python3
+      - uses: actions/checkout@v4
+      - run: mkdir -p dist && bash build-rpm.sh dist
+      - run: rpm -K --nosignature dist/*.rpm
