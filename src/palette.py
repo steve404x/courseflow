@@ -1,5 +1,4 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
-"""Native GTK colour adapter for the frozen Avanish Design System 2.3.1.
+"""Native GTK colour adapter for the frozen Avanish UDS 2.4.2.
 
 The palette records and material calculations come from the unmodified
 vendor theme.js. GTK paints translucent gradients rather than backdrop blur.

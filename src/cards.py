@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """Local flashcards, spaced review, and timestamped study notes."""
 from ui import *
 from model import dt,clock

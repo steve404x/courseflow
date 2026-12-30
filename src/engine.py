@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """Native GStreamer playback. Only contiguous playing samples add coverage."""
 from ui import Gst,GLib
 from model import Tracker,clock

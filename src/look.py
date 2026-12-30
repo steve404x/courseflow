@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """CourseFlow appearance controls. No library data enters the theme file."""
 from ui import *
 import appearance as looks
@@ -20,6 +19,18 @@ class Look:
         if self.dark!=Adw.StyleManager.get_default().get_dark():
             set_theme(self)
             if self.page!='Player':self.redraw()
+    def uds_theme_file(self,export):
+        db=self.store
+        def load(f):
+            try:load_style(db,f)
+            except (ValueError,TypeError,KeyError,RecursionError):self.toast('Choose a valid Avanish theme file.');return
+            set_theme(self)
+            if self.uds_settings:self.uds_settings.configure(True)
+            self.toast('Theme imported')
+        def save(f):
+            save_style(db,f);self.toast('Theme exported')
+        if export:self.choose('Export theme',save,save=looks.FILENAME)
+        else:self.choose('Import theme',load)
     def appearance(self,base):
         db=self.store;v=values(db)
         def render():
@@ -41,7 +52,7 @@ class Look:
         for index,name in [(0,'Light'),(1,'Dark'),(2,'System')]:
             selected=v['mode']==index
             item=btn(name,lambda i=index:select('mode',i),None,'primary' if selected else 'soft')
-            item.update_state([Gtk.AccessibleState.SELECTED],[selected])
+            item.update_state([Gtk.AccessibleState.SELECTED],[int(selected)])
             modes.append(item)
         drag_select(modes,[(str(i),b) for i,b in enumerate(list(list_children(modes))[1:])],str(v['mode']),lambda k:select('mode',int(k)))
         grid=col(gap=8)
@@ -56,7 +67,7 @@ class Look:
             swatch=tile(col(symbol,row(lab(p[0],'bold',True),check),gap=9),
                         lambda name=p[0]:select('glassTheme',name),'swatch',p[0])
             swatch.add_css_class('sw'+str(i))
-            swatch.update_state([Gtk.AccessibleState.SELECTED],[active])
+            swatch.update_state([Gtk.AccessibleState.SELECTED],[int(active)])
             if active:swatch.add_css_class('chosen')
             swatch_row.append(grow(swatch))
         panel=col(heading,modes,grid,css='card',gap=13)

@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """Original scalable artwork on the course resume card."""
 from ui import *
 def illustration(app):

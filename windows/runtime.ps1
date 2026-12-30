@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 # Private, application-specific runtime. Changes are scoped to this process.
 function Set-CourseFlowRuntime([string]$Base, [string]$Runtime) {
     $prefix = Join-Path $Runtime 'ucrt64'

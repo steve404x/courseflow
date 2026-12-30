@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """Native GTK integration test, on a private virtual display only."""
 import tempfile,sys,os,subprocess,time,traceback,datetime as dt,random
 from pathlib import Path
@@ -83,13 +82,21 @@ def check():
         yield
     print('MP4',p.position,p.duration,p.error,flush=True);shot('mp4')
     assert p.ready and p.position>0 and not p.error
-    p.pause();pos=p.position;app.go('Library');yield;yield
+    p.pause();pos=p.position
+    if app.uds_nav and app.uds_nav.ready:
+        app.uds_nav.view.evaluate_javascript("document.querySelector('.sideNav[aria-label=Library]').click()",-1,None,None,None,None,None)
+        for _ in range(15):
+            if app.page=='Library':break
+            yield
+        assert app.page=='Library' and app.player is None
+    else:app.go('Library')
+    yield;yield
     app.play(rows[1]['id'])
     for _ in range(18):
         if p!=app.player and app.player.ready and not app.player.seeking:break
         yield
     p=app.player;p.pause();print('Resume',pos,p.position,flush=True);assert p.position>=pos-.2
-    p.fullscreen();yield;yield;shot('full');p.fullscreen()
+    p.fullscreen();yield;yield;assert not app.sidebar.get_visible() and not app.top.get_visible() and not p.foot.get_visible();shot('full');p.fullscreen();assert app.sidebar.get_visible() and app.top.get_visible() and p.foot.get_visible()
     app.go('Search');app.query='active recall';app.redraw();yield;yield;shot('search')
     app.go('Settings');yield;yield;shot('settings')
     app.go('History');yield;yield;shot('history')

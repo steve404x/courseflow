@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """Additional local study records. Existing progress tables retain their original layout."""
 import datetime as dt
 import json

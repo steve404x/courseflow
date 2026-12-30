@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """Local course index and non-overlapping video coverage."""
 from pathlib import Path
 import os, sqlite3, json, re, time, subprocess, html, math, hashlib, datetime as dt

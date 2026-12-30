@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """Installer check: fail before replacing the installed source if the runtime is incomplete."""
 import sqlite3
 from ui import Gtk, Gst, Adw, Poppler, Rsvg

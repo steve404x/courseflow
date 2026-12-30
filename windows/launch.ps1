@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 param([string]$Base)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms

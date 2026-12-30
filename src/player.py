@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 from ui import *
 from model import course_label,clock,span,ext,covered,SUB
 from engine import Engine
@@ -55,7 +54,7 @@ class Player(Engine,Study):
         click=Gtk.GestureClick();click.connect('released',lambda g,n,x,y:self.fullscreen() if n==2 else self.toggle_play());self.picture.add_controller(click)
         self.extra=col(gap=8,css='drawer');self.left.set_end_child(self.extra)
         self.side=col(css='drawer',gap=8);self.panes.set_end_child(self.side);self.side.set_size_request(284,-1)
-        self.tabs=row(gap=2,css='tools')
+        self.tabs=row(gap=2,css='tools');self.tabs.set_homogeneous(True)
         self.tab_icons={}
         self.pan_buttons={}
         for key,icon,tip in [('Lectures','view-list-ordered','Course contents   P'),('Notes','document-edit','Timestamped notes'),('Resources','folder-open','Resources   R'),('Transcript','media-view-subtitles','Transcript'),('Chapters','view-list','Chapters')]:
@@ -154,9 +153,9 @@ class Player(Engine,Study):
         GLib.timeout_add(90,position)
     def fullscreen(self):
         self.full=not self.full;self.immersive=self.mode=='Cinema' or self.full
-        self.app.sidebar.set_visible(not self.full);self.head.set_visible(not self.full);self.foot.set_visible(not self.full)
+        self.app.sidebar.set_visible(not self.full);self.app.top.set_visible(not self.full);self.head.set_visible(not self.full);self.foot.set_visible(not self.full)
         self.side.set_visible(not self.full and self.mode!='Cinema');self.extra.set_visible(not self.full and self.mode=='Standard')
-        if self.full:self.root.remove_css_class('page');self.app.win.fullscreen()
+        if self.full:self.app.win.set_focus(None);self.root.remove_css_class('page');self.app.win.fullscreen()
         else:self.root.add_css_class('page');self.app.win.unfullscreen()
         self.moved()
     def fail(self,msg):

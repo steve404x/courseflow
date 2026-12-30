@@ -10,9 +10,3 @@
 - Preserve the existing Fedora package name, app ID, data path, schema and course functionality.
 - No Android-only UI or new study features added.
 - Tests: 33 passing automated tests; native GUI/installer and playback untested.
-
-## Public release
-
-- Fedora 2.1.3 was tested successfully by the maintainer. RPM release 2 adds GPL, MIT, and third-party license notices without functional changes.
-- Windows x64 is a separate experimental beta; first installation requires internet access. No successful native Windows test is claimed.
-- Original Avanish-owned source is MIT OR GPL-3.0-only. Complete distributed application is GPL-3.0-only.

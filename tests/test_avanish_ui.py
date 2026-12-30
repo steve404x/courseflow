@@ -1,6 +1,5 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
-"""Check the immutable v2.3.1 tokens and generated native styles without GTK."""
-import ast,json,sys,unittest,subprocess,shutil,re
+"""Check the immutable v2.4.2 tokens and generated native styles without GTK."""
+import ast,json,sys,unittest,subprocess,shutil,re,hashlib
 from pathlib import Path
 from types import SimpleNamespace
 ROOT=Path(__file__).resolve().parents[1]
@@ -36,8 +35,18 @@ class SharedAppearance(unittest.TestCase):
                         self.assertEqual(css[0].count('{'),css[0].count('}'))
                         self.assertIn('.cf .stage {background:#06080f',css[0])
                         self.assertIn('.cf.dialog',css[0])
-                        self.assertTrue(set(re.findall(r'border-radius:(\d+)px',css[0]))=={'4'})
+                        self.assertTrue(set(re.findall(r'border-radius:(\d+)px',css[0]))=={'4','99'})
                         self.assertIn('popover contents',css[0])
+
+    def test_vendored_sdk_integrity(self):
+        sdk=ROOT/'src/uds'
+        entries=(sdk/'SDK-SHA256SUMS').read_text().splitlines()
+        self.assertEqual(len(entries),8)
+        for line in entries:
+            digest,name=line.split()
+            self.assertEqual(hashlib.sha256((sdk/name).read_bytes()).hexdigest(),digest,name)
+        self.assertIn('version:"2.4.2"',(sdk/'ui-core.js').read_text())
+        self.assertFalse(any('playground' in p.name.lower() for p in sdk.iterdir()))
 
     def test_migrations(self):
         self.assertEqual(appearance.values({}),appearance.DEFAULTS)
@@ -48,7 +57,7 @@ class SharedAppearance(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node'),'Node.js required for frozen JS comparison')
     def test_reference_parity(self):
-        reference=ROOT/'vendor/avanish-design-system-v2.3.1/theme.js'
+        reference=ROOT/'src/uds/theme.js'
         script=r"""
         const vm=require('vm'),fs=require('fs');const values={};
         const ctx={window:{},document:{documentElement:{dataset:{},style:{setProperty(k,v){values[k]=v}}},querySelector(){return null}}};

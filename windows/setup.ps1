@@ -1,9 +1,8 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 param([Parameter(Mandatory=$true)][string]$Stage)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 $base = Join-Path $env:LOCALAPPDATA 'CourseFlowByAvanish'
-$version = '2.1.3'
+$version = '2.2.1'
 $uninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\CourseFlowByAvanish'
 if ([Environment]::Is64BitOperatingSystem -eq $false) { throw 'CourseFlow requires 64-bit Windows 10 or 11.' }
 if ([System.Windows.Forms.MessageBox]::Show(

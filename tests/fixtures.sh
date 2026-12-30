@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 set -euo pipefail
 mkdir -p "$1"
 cd "$1"
@@ -9,7 +8,9 @@ ffmpeg -loglevel error -y -f lavfi -i 'testsrc2=size=640x360:rate=24:duration=8'
 cp "$folder/01 First lecture.webm" 'sample/02 Computer Science/3 Number systems.webm'
 cp "$folder/01 First lecture.webm" 'sample/03 Statistics/1 Introduction.webm'
 cp "$folder/01 First lecture.webm" "$folder/10 Classical conditioning.webm"
-ffmpeg -loglevel error -y -f lavfi -i 'testsrc2=size=640x360:rate=24:duration=12' -f lavfi -i 'sine=frequency=850:duration=12' -c:v libopenh264 -b:v 650k -c:a aac "$folder/02 Understanding development.mp4"
+h264=libopenh264
+if ! ffmpeg -encoders 2>/dev/null | grep ' libopenh264 ' >/dev/null; then h264=libx264; fi
+ffmpeg -loglevel error -y -f lavfi -i 'testsrc2=size=640x360:rate=24:duration=12' -f lavfi -i 'sine=frequency=850:duration=12' -c:v "$h264" -b:v 650k -c:a aac "$folder/02 Understanding development.mp4"
 printf "1\n00:00:00,250 --> 00:00:02,500\nA quick introduction to the science of learning.\n\n2\n00:00:04,000 --> 00:00:06,800\nActive recall helps you practise.\n" > "$folder/01 First lecture.en.srt"
 python3 - <<'PY'
 import cairo

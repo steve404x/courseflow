@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 from ui import *
 from model import clock,ext,covered,SUB
 import json

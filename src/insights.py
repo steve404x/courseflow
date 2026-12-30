@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 from ui import *
 from model import dt,span,course_label
 from learning import DAY,summary,streaks

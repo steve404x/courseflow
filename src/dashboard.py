@@ -1,11 +1,18 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 from collections import defaultdict
 from ui import *
+import ui as native_ui
 from model import periods,span,dt,course_label
 def paint(cr,clr,alpha=1):cr.set_source_rgba(*rgb(clr),alpha)
 def text(cr,x,y,s,clr,size=12,bold=False,align=0):
-    paint(cr,clr);cr.select_font_face('Inter',0,int(bold));cr.set_font_size(size)
-    cr.move_to(x-align*cr.text_extents(s).x_advance,y);cr.show_text(s)
+    paint(cr,clr)
+    layout=PangoCairo.create_layout(cr)
+    desc=Pango.FontDescription()
+    desc.set_family('Inter' if native_ui.FONT_FAMILY.startswith('"Inter"') else 'Sans')
+    desc.set_absolute_size(size*Pango.SCALE)
+    desc.set_weight(Pango.Weight.BOLD if bold else Pango.Weight.NORMAL)
+    layout.set_font_description(desc);layout.set_text(str(s),-1)
+    width=layout.get_pixel_size()[0]
+    cr.move_to(x-align*width,y-layout.get_baseline()/Pango.SCALE);PangoCairo.show_layout(cr,layout)
 def rect(cr,x,y,w,h,r=4):
     r=max(0,min(4,r,w/2,h/2))
     cr.new_sub_path()

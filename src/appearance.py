@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """Offline appearance exchange. The old wallpaper field is ignored on import."""
 import json
 from palette import PALETTES

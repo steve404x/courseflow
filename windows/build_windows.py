@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """Build genuine x86-64 Windows PE setup, desktop launch and uninstall executables.
 
 The native stub uses only Windows APIs and starts the OS PowerShell executable
@@ -14,7 +13,7 @@ import argparse,base64,io,struct,subprocess,tempfile,zipfile,hashlib,sys
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
-VERSION='2.1.3'
+VERSION='2.2.1'
 MAGIC=b'CFW213PK'
 DLLS={
     'KERNEL32.dll':['GetModuleFileNameW','GetSystemDirectoryW','SetEnvironmentVariableW','CreateProcessW','ExitProcess'],
@@ -231,13 +230,15 @@ def build(dest):
         src=ROOT/'src'
         for name in re.search(r'^for f in (.+); do$',(src/'courseflow.spec').read_text(),re.M)[1].split():
             z.write(src/name,'app/'+name)
+        for path in sorted((src/'uds').iterdir()):
+            if path.is_file():z.write(path,'app/uds/'+path.name)
         for p in sorted((src/'icons').glob('*.svg')):
             z.write(p,'app/icons/'+p.name)
         for n in ('runtime.ps1','launch.ps1','uninstall.ps1','windows_entry.py','windows_preflight.py'):
             z.write(HERE/n,'app/'+n)
         z.write(HERE/'setup.ps1','setup.ps1');z.write(HERE/'CourseFlow.ico','CourseFlow.ico')
         z.writestr('CourseFlow.exe',launcher);z.writestr('Uninstall CourseFlow.exe',uninstaller)
-    payload=payload.getvalue();out=dest/f'CourseFlow-by-Avanish-{VERSION}-Windows-x64-Beta-Setup.exe'
+    payload=payload.getvalue();out=dest/f'CourseFlow-by-Avanish-{VERSION}-Windows-x64-Setup.exe'
     out.write_bytes(setup+payload+struct.pack('<Q',len(payload))+MAGIC)
     print(out,len(out.read_bytes()),'bytes SHA256',hashlib.sha256(out.read_bytes()).hexdigest())
     return out

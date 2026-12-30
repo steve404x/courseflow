@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """Numbered library folders must not depend on saved titles or last playback."""
 import sys, tempfile, unittest
 from pathlib import Path

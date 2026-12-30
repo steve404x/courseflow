@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 import datetime as dt
 from pathlib import Path
 import sys, tempfile, unittest, json, random

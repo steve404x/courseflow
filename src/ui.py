@@ -1,8 +1,8 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 import gi
 for module,version in [('Gtk','4.0'),('Gdk','4.0'),('Adw','1'),('Gst','1.0'),('Poppler','0.18'),('Rsvg','2.0')]:gi.require_version(module,version)
 gi.require_foreign('cairo')
-from gi.repository import Gtk,Gdk,GLib,Gio,Pango,GObject,Adw,Gst,Poppler,Rsvg
+gi.require_version("PangoCairo","1.0")
+from gi.repository import Gtk,Gdk,GLib,Gio,Pango,PangoCairo,GObject,Adw,Gst,Poppler,Rsvg
 from pathlib import Path
 import cairo,math,time,ctypes as ct,os
 from functools import lru_cache
@@ -48,18 +48,81 @@ def ic(name,n=18):
         icon_svg(name,tint).render_document(c,rect)
     w=Gtk.DrawingArea(content_width=n,content_height=n,valign=CENTER)
     w.set_draw_func(render);return w
-def load_fonts():
-    try:
-        if os.name=='nt':
-            for font in ('Inter-Regular.ttf','Inter-Bold.ttf'):
-                ct.windll.gdi32.AddFontResourceExW(str(BASE/font),0x10,None)
-            return
-        fc=ct.CDLL('libfontconfig.so.1')
-        fc.FcConfigAppFontAddFile.argtypes=[ct.c_void_p,ct.c_char_p]
-        for font in ('Inter-Regular.ttf','Inter-Bold.ttf'):
-            fc.FcConfigAppFontAddFile(None,bytes(BASE/font))
-    except (OSError,AttributeError):
-        pass
+FONT_FAMILY='"Inter",sans-serif'
+import sys
+def renderable_face(context,desc):
+    layout=Pango.Layout.new(context)
+    layout.set_font_description(desc)
+    images=[]
+    for char in ('I','W','1','8'):
+        surface=cairo.ImageSurface(cairo.FORMAT_ARGB32,64,64)
+        cr=cairo.Context(surface);cr.set_source_rgb(1,1,1)
+        layout.set_text(char,-1)
+        if layout.get_unknown_glyphs_count():return False
+        PangoCairo.show_layout(cr,layout);surface.flush()
+        pixels=bytes(surface.get_data())
+        if not any(pixels):return False
+        images.append(pixels)
+    return len(set(images))==len(images)
+
+def load_fonts(widget=None):
+    """Register Inter on the actual GTK font map, not an assumed FcConfig.
+    Validate normal and bold text. If a backend cannot load the bundled family,
+    keep the platform's working generic sans face rather than showing tofu.
+    """
+    global FONT_FAMILY
+    widget=widget or Gtk.Label()
+    context=widget.get_pango_context()
+    fontmap=context.get_font_map()
+    files=[BASE/'uds'/'Inter-Regular.ttf',BASE/'uds'/'Inter-Bold.ttf']
+    registered=False
+    if os.name=='nt':
+        try:
+            registered=all(ct.windll.gdi32.AddFontResourceExW(str(path),0x10,None) for path in files)
+            if fontmap:fontmap.changed()
+        except (OSError,AttributeError):pass
+    if fontmap is not None and hasattr(fontmap,'add_font_file'):
+        try:
+            registered=all(fontmap.add_font_file(str(path)) for path in files)
+            fontmap.changed();context.changed()
+        except (GLib.Error,TypeError,RuntimeError) as exc:
+            print(f'CourseFlow: Pango font registration failed: {exc}',file=sys.stderr)
+    elif fontmap is not None and os.name!='nt':
+        # Fedora versions older than Pango 1.56 still support Fontconfig.
+        try:
+            fc=ct.CDLL('libfontconfig.so.1')
+            add=fc.FcConfigAppFontAddFile
+            add.argtypes=[ct.c_void_p,ct.c_char_p]
+            add.restype=ct.c_int
+            registered=all(add(None,bytes(path)) for path in files)
+            fontmap.changed()
+        except (OSError,AttributeError,TypeError,RuntimeError):
+            pass
+
+    def covers(family):
+        try:
+            for weight in ('Normal','Bold'):
+                desc=Pango.FontDescription.from_string(f'{family} {weight} 14')
+                font=context.load_font(desc)
+                if font is None or not all(font.has_char(c) for c in 'CourseFlow Settings 0123456789%'):
+                    return False
+                # Character coverage alone does not catch deleted font files:
+                # rasterize four distinct glyphs on identical Cairo surfaces.
+                if not renderable_face(context,desc):return False
+                if family=='Inter' and font.describe().get_family()!='Inter':
+                    return False
+                layout=Pango.Layout.new(context);layout.set_font_description(desc)
+                layout.set_text('CourseFlow by Avanish • Settings 0123456789%',-1)
+                if layout.get_unknown_glyphs_count():return False
+            return True
+        except (GLib.Error,cairo.Error,AttributeError,RuntimeError,TypeError,ValueError):
+            return False
+
+    FONT_FAMILY='"Inter",sans-serif' if registered and covers('Inter') else 'sans-serif'
+    if FONT_FAMILY=='sans-serif':
+        print('CourseFlow: using the system sans-serif font (bundled Inter was unavailable).',file=sys.stderr)
+    return FONT_FAMILY
+
 def btn(text,fn,icon=None,css='soft',tip=None):
     w=Gtk.Button(valign=CENTER)
     if icon:
@@ -105,11 +168,15 @@ def list_children(widget):
         child=child.get_next_sibling()
 
 def dock_label(button,icon,name,active,vertical=False):
-    label=lab(name,'dock-label') if active else None
+    label=lab(name,'dock-label')
+    # Keep a fixed label slot so a native selection doesn't move neighbouring
+    # buttons. Accessible names remain available for every item.
+    label.set_opacity(1. if active else 0.)
+    label.set_max_width_chars(8)
     line=(col if vertical else row)(ic(icon,18),label,gap=3 if vertical else 6)
     line.set_halign(CENTER)
     button.set_child(line)
-    button.update_state([Gtk.AccessibleState.SELECTED],[active])
+    button.update_state([Gtk.AccessibleState.SELECTED],[int(active)])
     button.update_property([Gtk.AccessibleProperty.LABEL],[name])
 
 def swap_stack(stack,new):
@@ -194,14 +261,20 @@ def set_theme(app):
     if manager.get_color_scheme()!=scheme:manager.set_color_scheme(scheme)
     d=app.dark=manager.get_dark()
     p=aui.material(v['glassTheme'],d,v['colorIntensity'],v['glassIntensity'],v['shadowIntensity'],v['reflectionIntensity'])
+    app.theme_material=p
     app.palette=(p['top'],p['end'],p['ink'],p['muted'],p['accent'],p['solid'])
     app.primary=app.accent=p['accent'];app.ink=p['ink'];app.muted=p['muted']
     app.colors=[p['accent'],p['information'],p['good'],p['warn'],p['bad']]
     app.css.load_from_string(native_css(p,d,app.colors))
+    if getattr(app,'uds_nav',None):app.uds_nav.configure()
+    if getattr(app,'uds_settings',None):
+        app.uds_settings.sync_background()
+        if app.page!='Settings':app.uds_settings.configure()
 
 def native_css(p,d,colors):
     # GTK has no CSS backdrop-filter; use one translucent fill plus the
     # baseline reflection gradient, rim and soft external elevation.
+    font_family=globals().get("FONT_FAMILY",'"Inter",sans-serif')
     bg,mid,end,ink,mut,ac,on,action=(p[k] for k in ('top','mid','end','ink','muted','accent','on','action'))
     edge,sel,soft,inner=(p[k] for k in ('edge','selection','soft','inner'))
     shadow=p['shadow'];faint=p['shadow_soft']
@@ -221,12 +294,12 @@ def native_css(p,d,colors):
         .cf button.sw{i}:hover,.cf button.sw{i}.chosen {{border-color:{q['accent']};}}
         .cf button.sw{i} .checkmark {{background:{q['accent']};color:{q['on']};border-radius:4px;padding:4px;}}"""
     return f"""
-    window.cf {{background:linear-gradient(164deg,{bg} 0%,{mid} 47%,{end} 100%);color:{ink};font:14px "Inter","Adwaita Sans","Cantarell",sans-serif;}}
+    window.cf {{background:linear-gradient(164deg,{bg} 0%,{mid} 47%,{end} 100%);color:{ink};font:14px {font_family};}}
     .cf headerbar {{background:linear-gradient(145deg,{p['bar_start']},{p['bar_end']});color:{ink};box-shadow:none;min-height:48px;border-bottom:1px solid {edge};padding:4px 12px;}}
     .cf windowcontrols button,.cf windowcontrols button image {{color:{ink};}}
     .cf .brand {{font-size:19px;font-weight:700;letter-spacing:-.35px;}}
     .cf .rail {{background:{chrome};border:1px solid {edge};border-radius:4px;padding:10px 8px;box-shadow:{depth1};margin-bottom:6px;}}
-    .cf .page {{padding:16px 18px 32px;}}
+    .cf .page {{padding:14px 14px 24px;}}
     .cf .rail .nav,.cf .rail .navactive {{padding:7px 8px;min-height:26px;}}
     .cf .hero {{font-size:29px;font-weight:760;letter-spacing:-.9px;}}
     .cf .big {{font-size:25px;font-weight:740;letter-spacing:-.6px;}}
@@ -237,9 +310,9 @@ def native_css(p,d,colors):
     .cf .tag {{font-size:13px;color:{action};font-weight:650;}}
     .cf .pill {{margin:2px 0;background:{soft};padding:5px 10px;border-radius:4px;color:{action};font-weight:650;font-size:13px;}}
     .cf button,.cf entry,.cf searchentry,.cf spinbutton,.cf dropdown button,.cf popover contents,.cf listview row,.cf listbox row,.cf textview,.cf scrollbar slider,.cf tooltip,.cf frame,.cf scale slider,.cf checkbutton check,.cf switch,.cf switch slider,.cf calendar,.cf menubutton button,.cf separator,.cf .dock-preview {{border-radius:4px;}}
-    .cf .card,.cf .tile,.cf .banner {{color:{ink};border-radius:4px;background:{card};padding:15px;border:1px solid {edge};box-shadow:{depth2};}}
+    .cf .card,.cf .tile,.cf .banner {{color:{ink};border-radius:4px;background:{card};padding:12px;border:1px solid {edge};box-shadow:{depth2};}}
     .cf .tile:hover {{border-color:{sel};box-shadow:{depth1};}}
-    .cf .tile {{padding:14px 15px;}}
+    .cf .tile {{padding:12px;}}
     .cf .quiet,.cf .nav,.cf .soft,.cf .primary,.cf .selected,.cf .navactive,.cf .media,.cf .action,.cf .danger,.cf .flatrow {{
        background:transparent;color:{ink};padding:9px 11px;border:1px solid transparent;box-shadow:none;border-radius:4px;outline-offset:1px;}}
     .cf .quiet,.cf .action {{color:{action};padding:8px;}}
@@ -274,17 +347,17 @@ def native_css(p,d,colors):
     .cf popover arrow {{background:{p['popup_start']};border-color:{edge};}}
     .cf popover row {{color:{ink};border:1px solid transparent;border-radius:4px;padding:5px;}}
     .cf popover row:selected,.cf popover row:hover {{background:{soft};color:{action};border-color:{sel};}}
-    .cf progressbar trough,.cf scale trough {{margin:0;min-width:0;border:none;box-shadow:none;background:{inner};border-radius:4px;min-height:6px;}}
-    .cf progressbar progress,.cf scale highlight {{margin:0;min-width:0;border:none;box-shadow:none;background:{ac};min-height:6px;border-radius:4px;}}
-    .cf scale slider {{background:{ac};min-width:15px;min-height:15px;margin:-5px;box-shadow:none;border-radius:4px;}}
+    .cf progressbar trough,.cf scale trough {{margin:0;min-width:0;border:none;box-shadow:none;background:{inner};border-radius:99px;min-height:6px;}}
+    .cf progressbar progress,.cf scale highlight {{margin:0;min-width:0;border:none;box-shadow:none;background:{ac};min-height:6px;border-radius:99px;}}
+    .cf scale slider {{background:{ac};min-width:15px;min-height:15px;margin:-5px;box-shadow:none;border-radius:99px;}}
     .cf .hud scale trough {{background:rgba(255,255,255,.36);}}
     .cf .hud scale highlight,.cf .hud scale slider {{background:white;}}
     .cf separator {{background:{inner};}}
     .cf paned > separator {{background:transparent;min-width:9px;min-height:7px;}}
     .cf checkbutton check {{background:{p['checklist']};border:1px solid {sel};border-radius:4px;min-height:18px;min-width:18px;}}
     .cf checkbutton check:checked,.cf switch:checked {{background:{ac};color:{on};border-color:{ac};}}
-    .cf switch {{background:{inner};border:1px solid {edge};border-radius:4px;box-shadow:none;}}
-    .cf switch slider {{background:white;border-radius:4px;box-shadow:{depth1};}}
+    .cf switch {{background:{inner};border:1px solid {edge};border-radius:99px;box-shadow:none;}}
+    .cf switch slider {{background:white;border-radius:99px;box-shadow:{depth1};}}
     .cf calendar {{background:{p['popup_control']};color:{ink};border:1px solid {edge};border-radius:4px;padding:6px;}}
     .cf calendar label.day-number:selected {{background:{ac};color:{on};border-radius:4px;}}
     .cf .chip {{border-radius:4px;padding:10px;}}

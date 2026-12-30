@@ -1,0 +1,60 @@
+/* Host geometry only. All control materials, type, radii, selector motion and
+   overlays are inherited from the untouched UDS style.css. */
+html,body{margin:0;padding:0;min-height:100%;width:100%}
+html{
+ background-color:var(--cf-bg-mid,var(--frost-bg-mid))!important;
+ background-image:linear-gradient(164deg,var(--cf-bg-top,var(--frost-bg-top)) 0%,var(--cf-bg-mid,var(--frost-bg-mid)) 47%,var(--cf-bg-end,var(--frost-bg-end)) 100%)!important;
+ background-size:var(--cf-canvas-width,100vw) var(--cf-canvas-height,100vh)!important;
+ background-position:var(--cf-offset-x,0px) var(--cf-offset-y,0px)!important;
+ background-attachment:fixed!important;background-repeat:no-repeat!important;
+}
+body{background:transparent!important}
+html:not([data-cf-configured]){transition:none!important}
+
+body{overflow-x:hidden;padding-left:0!important}
+#courseflow{width:100%;min-width:0}
+body[data-panel=nav]{height:100vh;overflow:auto;scrollbar-width:thin}
+body[data-panel=nav] #courseflow{min-height:100%;display:flex;padding:0}
+.cf-rail.sidebar{display:flex!important;position:relative!important;inset:auto!important;width:100%!important;flex:1;min-width:0;min-height:100%;flex-direction:column;padding:6px 4px;gap:var(--uds-rail-gap);overflow:visible!important;box-sizing:border-box}
+/* Keep each route's slot fixed while the GTK host animates its width. The
+   icon and label move with the live viewport instead of snapping at a class
+   change. The SDK owns the active selector and its transform animation. */
+.cf-rail .sideNav{display:block;position:relative;flex:none;width:100%;height:53px;min-height:53px;max-height:53px;padding:0;font-size:10px;line-height:12px}
+.cf-rail .sideNav svg{position:absolute;width:20px;height:20px;left:clamp(12px,calc(30px - 9vw),23px);top:clamp(8px,calc(3px + 7vw),16px)}
+.cf-rail .sideNav span{position:absolute;left:clamp(1px,calc(34vw - 25px),42px);right:3px;width:auto!important;top:clamp(18px,calc(42px - 12vw),33px);text-align:center;height:16px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .13s var(--ease),font-size .13s var(--ease);opacity:0}
+.cf-rail .sideNav.active span{opacity:1}
+@media(min-width:145px){.cf-rail .sideNav span{opacity:1;text-align:left;font-size:13px}}
+.cf-rail .uds-selector{will-change:transform}
+html[data-motion=reduced] .cf-rail .sideNav span{transition:none}
+
+.cf-rail .rail-toggle{align-self:center;flex:none;margin:2px 0 5px}
+.cf-rail .rail-fill{flex:1;min-height:4px}
+.cf-settings{max-width:1190px;margin:auto;padding:14px var(--uds-gutter) 24px;display:grid;gap:12px}
+.cf-settings h1,.cf-settings h2,.cf-settings h3{margin:0}
+.cf-settings .card{margin:0;min-width:0}
+.cf-settings .cf-card-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.cf-settings .cf-card-head h2{font-size:18px}
+.cf-settings .cf-settings-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.cf-settings .cf-settings-row .ui-select{min-width:116px}
+.cf-settings .cf-settings-row > :first-child{flex:1;min-width:0}
+.cf-settings .themeGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cf-settings .themeCard{min-height:0}
+.cf-settings .themeInfo{min-width:0}
+.cf-settings .themeInfo strong{overflow-wrap:anywhere}
+.cf-settings .appearanceGroup{margin:0 0 10px}
+.cf-settings .cf-slider{display:grid;grid-template-columns:minmax(120px,1fr) minmax(100px,2fr);align-items:center;gap:14px}
+.cf-settings .cf-slider .row{gap:6px}
+.cf-settings .cf-slider output::after{content:"%"}
+.cf-settings .cf-slider input{min-width:0;width:100%}
+.cf-settings .cf-slider input[type=range]{margin:0}
+.cf-settings .cf-options{display:grid;gap:5px}
+.cf-settings .cf-options .option{margin:0}
+.cf-settings .cf-about{overflow-wrap:anywhere}
+@media(max-width:660px){.cf-settings .themeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cf-settings .cf-slider{grid-template-columns:1fr;gap:2px}}
+@media(max-width:340px){.cf-settings .themeGrid{grid-template-columns:1fr}}
+/* SDK .sideNav base declarations normally apply only at desktop viewport width.
+   An embedded rail is a narrow viewport even on Fedora, so apply the same
+   official base rules to this host, not the mobile styles. */
+.cf-rail .sideNav{appearance:none;-webkit-appearance:none;background:none;color:var(--ink);border:1px solid transparent;border-radius:var(--uds-radius);font-weight:500;box-shadow:none}
+.cf-rail .sideNav:hover{background:var(--soft);border-color:transparent}
+.cf-rail .sideNav:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}

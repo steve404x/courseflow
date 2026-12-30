@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """Exercise new preferences and drag routing without a graphical runtime."""
 import ast,sys,json,unittest
 from pathlib import Path

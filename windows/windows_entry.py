@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """Windows-only process entry point; native Python/GTK app code is unchanged."""
 import os, sys, runpy, traceback, ctypes
 from pathlib import Path

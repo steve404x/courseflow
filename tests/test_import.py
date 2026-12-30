@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 import os,sys,unittest,tempfile,json
 from pathlib import Path
 from unittest.mock import patch

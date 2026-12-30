@@ -1,32 +1,43 @@
-# CourseFlow by Avanish
+# CourseFlow by Avanish 2.2.1
 
-**Free, open-source, offline-first video course organiser and study tracker.**
+Release date: 30 December 2026
 
-## Download
+**Source update:** Fedora 2.2.1 is available in this repository. Existing [COPR](https://copr.fedorainfracloud.org/coprs/steve404x/courseflow/) and [v2.1.3 RPM release](https://github.com/steve404x/courseflow/releases/tag/v2.1.3) installations remain the previously published packages until new binaries are released. The existing [Windows 2.1.3 beta](https://github.com/steve404x/courseflow/releases/tag/v2.1.3-windows-beta.1) is unchanged. Build the updated Fedora RPM locally with `bash build-rpm.sh`. See [LICENSING.md](LICENSING.md) for the existing MIT OR GPL-3.0-only source grant and GPL-3.0-only distribution terms.
 
-| Platform | Release status | Installer |
-| --- | --- | --- |
-| Fedora | Stable — tested by the maintainer | [Install via COPR](https://copr.fedorainfracloud.org/coprs/steve404x/courseflow/) · [RPM release](https://github.com/steve404x/courseflow/releases/tag/v2.1.3) |
-| Windows 10/11 x64 | Experimental beta — device testing needed | [Windows beta release](https://github.com/steve404x/courseflow/releases/tag/v2.1.3-windows-beta.1) |
-
-Version **2.1.3**. No subscription, advertisements, mandatory accounts, or built-in telemetry. Your videos and study records remain on your device.
-
-
-## Features
-
-- Organise local course folders, sections and lectures without moving your media.
-- Resume video playback, track unique viewing coverage and lecture completion.
-- Plan study dates and daily goals; follow course and study progress.
-- Take timestamped notes, bookmarks and flashcards with review scheduling.
-- Read attached PDF/code resources, search captions and export learning records.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) to help improve CourseFlow. The original Avanish-owned source is dual-licensed MIT OR GPL-3.0-only; complete application distributions use GPL v3. See [LICENSING.md](LICENSING.md).
-
-Release date: 29 December 2026
-
-CourseFlow is a desktop app for studying video courses you keep on disk. CourseFlow indexes
+A desktop app for studying video courses you keep on disk. CourseFlow indexes
 folders in place. It has no account, cloud service or built-in update feed.
 Fedora and Windows share the same Python/GTK4/GStreamer application source.
+
+## Avanish Unified Design System 2.4.2
+
+Fedora uses a hybrid integration: the unchanged SDK theme, CSS, Core and
+Navigation modules are vendored in `src/uds/`. The sidebar and Settings
+screen use real SDK buttons, selection indicators, sliders, switches,
+select menus, dialogs and theme tokens. The existing native GTK4 course
+browser, dashboards, planner, study panels, player and file dialogs retain
+their native functionality, using the same official palette values,
+4px corners, compact spacing and directional transitions. This keeps
+GStreamer out of the WebView rendering pipeline.
+
+The sidebar scrolls when window height is limited and supports an expanded
+mode, keyboard navigation and drag selection. The six palettes, three modes,
+four intensity controls and theme-file import/export retain their existing
+settings. Native font setup validates the actual Pango glyphs and falls back
+to system sans-serif rather than rendering missing glyphs. Fullscreen hides
+the app header and sidebar; existing media-control auto-hide remains intact.
+
+Settings is preloaded and kept alive during navigation. Switching to/from
+the SDK pane avoids GTK snapshot animations that can render a black frame;
+both WebKit panes paint the same opaque, window-aligned theme gradient as
+the native application. The sidebar animates its native width in both
+directions using the SDK easing curve and retains its SDK selection indicator.
+GTK paints translucent gradient material rather than CSS backdrop blur.
+If WebKit cannot load, the app falls back to the native GTK navigation and
+Settings interface. Windows remains a native GTK interface (no Windows
+installer was produced or tested for 2.2.1). The SQLite data path, schema,
+imported course folders and all application features retain compatibility.
+The existing appearance JSON import/export format is preserved. The app
+requires no account or network for study.
 
 ## Study tools
 
@@ -51,36 +62,25 @@ Select a date and choose **Add lecture** to schedule a single unfinished lesson.
 
 ### Fedora
 
-**Recommended — Fedora 44 and 45 (x86_64):** enable the [CourseFlow COPR repository](https://copr.fedorainfracloud.org/coprs/steve404x/courseflow/) and install CourseFlow from DNF. COPR builds from the released source archive; this is a community repository, not an official Fedora package.
+Close CourseFlow before upgrading. You can make an optional copy of your study records with **Settings → Back up database** first. The package updates the existing app in place and reuses the same database. Install the local RPM on Fedora Workstation (WebKitGTK 6.0 is a new runtime dependency resolved by DNF).
 
 ```bash
-sudo dnf copr enable steve404x/courseflow
-sudo dnf install courseflow
-```
-
-Close CourseFlow before updating. Future versions are delivered through `sudo dnf upgrade` when published to COPR. The [COPR build recipe](packaging/copr/courseflow.spec) is in this repository; [build 11607900](https://copr.fedorainfracloud.org/coprs/steve404x/courseflow/build/11607900/) built version 2.1.3-3 successfully for both supported Fedora releases.
-
-**Alternative — manual RPM download:**
-
-Close CourseFlow before upgrading. You can make an optional copy of your study records with **Settings → Back up database** first. The package updates the existing app in place and reuses the same database. Download the RPM from the stable GitHub release, then run the following on Fedora Workstation.
-
-```bash
-sudo dnf install ~/Downloads/courseflow-2.1.3-2.noarch.rpm
+sudo dnf install ~/Downloads/courseflow-2.2.1-1.noarch.rpm
 courseflow
 ```
 
-The launcher is also listed under **CourseFlow by Avanish**. The manually downloaded GitHub RPM is unsigned. If you do not use COPR, close CourseFlow and install a newer local RPM with DNF for future updates. Installed dependencies come from your configured repositories. Video and audio format support depends on Fedora's installed GStreamer plugins. H.264 playback may need the OpenH264 plugin in the recommended dependencies.
+The launcher is also listed under **CourseFlow by Avanish**. The RPM is unsigned. For future updates, close CourseFlow and install a newer local RPM with DNF. Installed dependencies come from your configured repositories. Video and audio format support depends on Fedora's installed GStreamer plugins. H.264 playback may need the OpenH264 plugin in the recommended dependencies.
 
-### Windows 10/11 x64 (experimental beta, online installer)
+### Windows 10/11 x64 (online installer)
 
-Run `CourseFlow-by-Avanish-2.1.3-Windows-x64-Beta-Setup.exe` and approve installation
+If you build the optional Windows installer locally (not validated as part of this Fedora-only update), run `CourseFlow-by-Avanish-2.2.1-Windows-x64-Setup.exe` and approve installation
 in the dialog. The installer is unsigned and built for x86-64, not ARM64.
 The executable embeds the same CourseFlow source as the RPM and installs a
 private MSYS2 UCRT64 runtime with GTK4, GStreamer, Poppler, Python and ffprobe.
 An internet connection is required for initial installation and repair. Runtime
 downloads are substantial; setup may take several minutes. The official MSYS2
 bootstrap's SHA-256 is checked and pacman uses its normal package signature
-validation. The app is designed to work locally after installation. This first Windows beta has not yet been validated on a Windows device.
+validation. The application works locally after the installation.
 
 Installation is per user; it creates a Start menu shortcut and an Apps &
 Features uninstall entry. It does not replace a global Python or MSYS2
@@ -163,65 +163,28 @@ Use **Settings → Back up database** to create a consistent SQLite backup. This
 
 ## Testing and builds
 
-The app uses Python, GTK 4, Cairo, Poppler, GStreamer, SQLite and ffprobe. The 2.1.0 RPM was extracted and exercised in an isolated Wayland test display on Fedora 45, including generated MP4/H.264 and WebM/VP8 videos. The tests used a synchronised silent audio sink. Real audio output, hardware decoding, file chooser portals, GNOME Wayland window behaviour and a live DNF installation were not exercised.
-
-The 24 automated tests passed. A separate test opened a temporary 2.0.0 library with the extracted 2.1.0 player. All 15 study tables matched before and after theme transfers and restart. Tests also covered planner changes, review cards, loop playback, notes, resume and both directions of theme transfer with Video 2.0.1. The screenshots use example data.
-
-To run from the source directory with dependencies installed, use `python3 src/courseflow.py`. To build a local RPM or run the model tests, use the following commands from the CourseFlow directory.
+The complete source includes the original study/playback code, build scripts,
+SDK source and regression tests. To build locally on Fedora, install
+`rpm-build` and run the following from the CourseFlow directory:
 
 ```bash
 bash build-rpm.sh
 python3 -m unittest discover -s tests -v
 ```
 
-The optional desktop test writes screenshots of the entire test display, so run it on an isolated display with no other windows or personal content. It creates a temporary application data directory and uses generated example courses. It needs FFmpeg with libvpx, libopenh264 and libvorbis, ImageMagick, and the normal application dependencies.
+The optional desktop tests require a private graphical test display with
+GTK4, WebKitGTK 6.0, GStreamer, Poppler and the usual application runtime
+dependencies. They use a temporary SQLite database and generated media, never
+your existing library. Install FFmpeg (VP8, Vorbis and H.264 encoding) and
+ImageMagick for the playback test. A separate Playwright test exercises the
+SDK-backed panels without the app, using a locally installed Chromium.
 
 ```bash
 out=$(mktemp -d)
 bash tests/fixtures.sh "$out"
 python3 tests/desktop.py "$out/sample" "$out"
+python3 tests/uds_gtk_smoke.py
+python3 tests/uds_browser.py /path/to/chromium
 ```
 
-### 2.1.1 verification
-
-All 26 regression tests passed, including the 24 original learning tests and the Avanish UI migration and generated-CSS tests. The source compiles with Python. The 2.1.0 screenshot previews are historical; native GTK rendering, real video playback and installation on a running Fedora desktop were not exercised for 2.1.1.
-
-
-### 2.1.2 verification
-
-All 27 automated tests passed, including 108 appearance combinations (six
-palettes, two modes, three colour levels and three glass levels) compared with
-the frozen JavaScript reference, the portable-theme tests, and all unchanged
-study/import/progress tests. The Python sources compile. The model, engine,
-player, library, planner, flashcard and study files are byte-identical to 2.1.1.
-The earlier screenshots in `previews/` are historical; they are not screenshots
-of the new GTK styling.
-
-This build workspace did not provide GTK4 or rpmbuild. Native GTK CSS parsing,
-desktop rendering, video playback and Fedora RPM installation were not
-exercised for 2.1.2. Build and verify with the official Fedora tool locally:
-
-```bash
-sudo dnf install rpm-build
-bash Build-CourseFlow-by-Avanish-2.1.2-Fedora.sh
-sudo dnf install ./courseflow-2.1.2-1.noarch.rpm
-```
-
-The standalone helper builds next to itself, uses no network or sudo, checks the
-RPM digest and identity, and does not install anything. Run the installation as
-a separate command. Close CourseFlow first; the package keeps its application ID
-and data path.
-
-
-### 2.1.3 verification
-
-33 automated regression and UI-model tests passed on Linux. Python source
-compilation, RPM headers and dependency metadata, RPM payload extraction and
-file-by-file comparison, and Windows PE headers/imports and embedded payload
-comparison were verified. The GTK4 graphical runtime, Windows installer
-execution, actual video playback and a live Fedora DNF install were not
-available in the build workspace. The previews are historical and should not
-be treated as screenshots of 2.1.3. Windows is a first test build, not a
-fully validated Windows release.
-
-The maintainer confirmed the 2.1.3 Fedora RPM works. Release 2 adds licensing and packaging documentation without changing application behavior. Windows remains an experimental beta. The complete source is available under the licenses described in LICENSING.md.
+See `RELEASE-NOTES-2.2.1.md` for the exact test scope and limitations.

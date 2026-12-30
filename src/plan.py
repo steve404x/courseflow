@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT OR GPL-3.0-only
 """Weekly lecture planner and time-budgeted course scheduling."""
 from ui import *
 from model import dt,clock,span,course_label

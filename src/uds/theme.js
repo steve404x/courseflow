@@ -1,4 +1,4 @@
-/* Shared Avanish Liquid Glass colour and appearance tokens, 2.3.1 */
+/* Shared Avanish Liquid Glass colour and appearance tokens, 2.4.2 */
 (function(){
   const themes={
     ice:{name:"Ice Blue",description:"Glacial cyan",icon:"snow",light:{bg:"#99EEF4",end:"#2BBBD3",glow:"#D5F8FA",accent:"#006B83",ink:"#082E3B",muted:"#386373",glass:"#D6F6FA",edge:"#C4DDE4",shade:"#144E65"},dark:{bg:"#122D38",end:"#136E81",glow:"#244450",accent:"#77DDE8",ink:"#EDF9FC",muted:"#B4CED5",glass:"#193C48",edge:"#4B707A",shade:"#081B24"}},
@@ -26,8 +26,8 @@
   }
   const root=document.documentElement;
   const query=typeof matchMedia==="function"?matchMedia("(prefers-color-scheme: dark)"):null;
-  const modePref=safe("avanish-mode","light");
-  const state={theme:themes[safe("avanish-theme","ice")]?safe("avanish-theme","ice"):"ice",mode:["light","dark","system"].includes(modePref)?modePref:"light",color:clamp(safe("avanish-color","100")),glass:clamp(safe("avanish-glass","100")),shadow:clamp(safe("avanish-shadow","70")),reflection:clamp(safe("avanish-reflection","42")),reduce:safe("avanish-reduce","false")==="true"};
+  const modePref=safe("avanish-mode","system");
+  const state={theme:themes[safe("avanish-theme","ice")]?safe("avanish-theme","ice"):"ice",mode:["light","dark","system"].includes(modePref)?modePref:"light",color:clamp(safe("avanish-color","70")),glass:clamp(safe("avanish-glass","80")),shadow:clamp(safe("avanish-shadow","70")),reflection:clamp(safe("avanish-reflection","42")),reduce:safe("avanish-reduce","false")==="true"};
   const currentMode=()=>state.mode==="system"?(query&&query.matches?"dark":"light"):state.mode;
   const swatch=(key,mode=currentMode())=>themes[key][mode];
   function apply(){
@@ -100,9 +100,12 @@
       "--dock":rgba(chromeBase,.98-.47*g),"--blur":(14*g).toFixed(1)+"px","--on-accent":dark?"#132326":"#FFFFFF",
       "--good":dark?"#94DAAE":"#206B42","--warn":dark?"#FFD391":"#865112","--bad":dark?"#FFB0A7":"#A13232"};
     for(const [k,v] of Object.entries(values))root.style.setProperty(k,v);
+    root.style.setProperty("--uds-system-top",barStart);
+    root.style.setProperty("--uds-system-bottom",barEnd);
     const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",barStart);
     try{const handler=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.chrome;if(handler)handler.postMessage(JSON.stringify({start:mix("#FFFFFF",barStart,(dark?.025:.055)*r),end:barEnd,ink:p.ink,muted:muted,edge:mix(p.edge,solid,.75),accent:p.accent,control:mix(solid,bg,.65)}))}catch(e){}
-    if(window.AvanishAndroid&&typeof window.AvanishAndroid.setBars==="function"){try{window.AvanishAndroid.setBars(barStart,m==="dark")}catch(e){}}
+    if(window.AvanishAndroid&&typeof window.AvanishAndroid.setBars==="function"){try{window.AvanishAndroid.setBars(barStart,barEnd,m==="dark")}catch(e){}}
+    else if(typeof navigator!=="undefined"&&/Android.*wv/i.test(navigator.userAgent))document.title="UDS"+barStart+barEnd+(dark?"D":"L");
   }
   function set(key,value){
     if(key==="theme"&&!themes[value])return;
@@ -112,7 +115,27 @@
     if(!Object.prototype.hasOwnProperty.call(state,key))return;
     state[key]=value;write("avanish-"+key,value);apply();
   }
-  function reset(){Object.assign(state,{theme:"ice",mode:"light",color:100,glass:100,shadow:70,reflection:42,reduce:false});for(const k in state)write("avanish-"+k,state[k]);apply()}
+  function reset(){Object.assign(state,{theme:"ice",mode:"system",color:70,glass:80,shadow:70,reflection:42,reduce:false});for(const k in state)write("avanish-"+k,state[k]);apply()}
   if(query){const listener=()=>{if(state.mode==="system"){apply();document.dispatchEvent(new Event("avanish-mode-change"))}};if(query.addEventListener)query.addEventListener("change",listener);else if(query.addListener)query.addListener(listener)}
-  window.AvanishTheme={themes,order,state,currentMode,swatch,apply,set,reset};apply();
+  const fields={colorIntensity:"color",glassIntensity:"glass",reflectionIntensity:"reflection",shadowIntensity:"shadow"};
+  function exportJSON(){return JSON.stringify({schema:2,theme:themes[state.theme].name,mode:state.mode,colorIntensity:state.color,glassIntensity:state.glass,reflectionIntensity:state.reflection,shadowIntensity:state.shadow,wallpaper:"Theme only"},null,2)}
+  function importJSON(json){
+    const x=typeof json==="string"?JSON.parse(json):json;
+    if(!x||typeof x!=="object"||![1,2].includes(x.schema)||!["light","dark","system"].includes(x.mode)||!(x.wallpaper==="Theme only"||x.schema===1&&x.wallpaper===undefined))throw new Error("Unsupported theme file");
+    const key=order.find(k=>k===x.theme||themes[k].name.toLowerCase()===String(x.theme).toLowerCase())||(String(x.theme).toLowerCase()==="auto"?"ice":null);
+    if(!key)throw new Error("Unknown theme");
+    const defaults={reflectionIntensity:42,shadowIntensity:70};
+    const result={theme:key,mode:x.mode};
+    for(const [k,v] of Object.entries(fields)){const val=x[k]??defaults[k];if(!Number.isInteger(val)||val<0||val>100)throw new Error("Invalid "+k);result[v]=val}
+    Object.assign(state,result);for(const [k,v] of Object.entries(result))write("avanish-"+k,v);apply();return result
+  }
+  function downloadJSON(){
+    const text=exportJSON();
+    const native=window.webkit?.messageHandlers?.themeExport;
+    if(native){native.postMessage(text);return}
+    if(window.AvanishAndroid?.shareTheme){window.AvanishAndroid.shareTheme(text);return}
+    if(typeof navigator!=="undefined"&&/Android.*wv/i.test(navigator.userAgent)){document.title="UDS_EXPORT:"+Date.now()+":"+text;return}
+    const url=URL.createObjectURL(new Blob([text],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="Avanish-Theme.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+  window.AvanishTheme={themes,order,state,currentMode,swatch,apply,set,reset,exportJSON,importJSON,downloadJSON};apply();
 })();
