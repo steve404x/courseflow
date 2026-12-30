@@ -2,7 +2,7 @@
 
 Release date: 30 December 2026
 
-**Source update:** Fedora 2.2.1 is available in this repository. Existing [COPR](https://copr.fedorainfracloud.org/coprs/steve404x/courseflow/) and [v2.1.3 RPM release](https://github.com/steve404x/courseflow/releases/tag/v2.1.3) installations remain the previously published packages until new binaries are released. The existing [Windows 2.1.3 beta](https://github.com/steve404x/courseflow/releases/tag/v2.1.3-windows-beta.1) is unchanged. Build the updated Fedora RPM locally with `bash build-rpm.sh`. See [LICENSING.md](LICENSING.md) for the existing MIT OR GPL-3.0-only source grant and GPL-3.0-only distribution terms.
+**Fedora release:** CourseFlow 2.2.1 is available through the [COPR repository](https://copr.fedorainfracloud.org/coprs/steve404x/courseflow/) for Fedora 44 and 45 (x86_64). Both targets passed [build 11620638](https://copr.fedorainfracloud.org/coprs/steve404x/courseflow/build/11620638/). The existing [Windows 2.1.3 beta](https://github.com/steve404x/courseflow/releases/tag/v2.1.3-windows-beta.1) remains unchanged. See [LICENSING.md](LICENSING.md) for the existing MIT OR GPL-3.0-only source grant and GPL-3.0-only distribution terms.
 
 A desktop app for studying video courses you keep on disk. CourseFlow indexes
 folders in place. It has no account, cloud service or built-in update feed.
@@ -62,14 +62,21 @@ Select a date and choose **Add lecture** to schedule a single unfinished lesson.
 
 ### Fedora
 
-Close CourseFlow before upgrading. You can make an optional copy of your study records with **Settings → Back up database** first. The package updates the existing app in place and reuses the same database. Install the local RPM on Fedora Workstation (WebKitGTK 6.0 is a new runtime dependency resolved by DNF).
+Close CourseFlow before upgrading. You can make an optional copy of your study records with **Settings → Back up database** first. The package updates the existing app in place and reuses the same database. The recommended installation for Fedora 44 and 45 (x86_64) is COPR:
+
+```bash
+sudo dnf copr enable steve404x/courseflow
+sudo dnf install courseflow
+```
+
+For existing COPR installations, run `sudo dnf upgrade --refresh courseflow`. WebKitGTK 6.0 is a runtime dependency resolved by DNF. Alternatively, build an unsigned local RPM using `bash build-rpm.sh` and install it:
 
 ```bash
 sudo dnf install ~/Downloads/courseflow-2.2.1-1.noarch.rpm
 courseflow
 ```
 
-The launcher is also listed under **CourseFlow by Avanish**. The RPM is unsigned. For future updates, close CourseFlow and install a newer local RPM with DNF. Installed dependencies come from your configured repositories. Video and audio format support depends on Fedora's installed GStreamer plugins. H.264 playback may need the OpenH264 plugin in the recommended dependencies.
+The launcher is also listed under **CourseFlow by Avanish**. The RPM is unsigned. For future COPR updates, close CourseFlow and run `sudo dnf upgrade courseflow`. Installed dependencies come from your configured repositories. Video and audio format support depends on Fedora's installed GStreamer plugins. H.264 playback may need the OpenH264 plugin in the recommended dependencies.
 
 ### Windows 10/11 x64 (online installer)
 
